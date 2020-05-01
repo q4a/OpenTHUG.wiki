@@ -1,6 +1,6 @@
-Current focuse:
-* no link errors with skater.obj
-* no link errors with skate.obj
+Current focus on:
+* no link errors with `skater.obj`
+* no link errors with `skate.obj`
 
 Current errors state:
 * [14 Error(s)](https://github.com/q4a/OpenTHUG/runs/635673714#step:5:2549) - fix sk/main.cpp build - sk focus

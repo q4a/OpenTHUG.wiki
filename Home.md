@@ -5,3 +5,42 @@ Current errors state:
 * [347 Error(s)](https://github.com/q4a/OpenTHUG/actions/runs/90858505) - fix includes - full code
 * [157 Error(s)](https://github.com/q4a/OpenTHUG/actions/runs/90849643) - fix includes - without gel/soundfx, sk/scripting
 * [173 Error(s)](https://github.com/q4a/OpenTHUG/actions/runs/90841265) - start counting errors - without `gel/soundfx`, `sk/scripting`
+
+
+***
+from sk/main.cpp:
+```
+Note to the adventurer:
+Where does control go now? .... you may well ask
+The above "modules" have simply been flagged as wanting to start, they have not actually started yet.
+The code that actually runs them is called ultimately from "service_system" in mainloop.cpp
+"service_system" iterates over the "system_task_list", and calls all the tasks in that list.
+One of those tasks is the task returned by GetProcessModulesTask() which is added to the task list by the line:
+	mlp_manager->AddSystemTask ( mdl_manager->GetProcessModulesTask() );
+above.
+The GetProcessModulesTask() returns (via some indirection), Mdl::Manager::process_modules and 
+this function iterates over the modules registered with the module manager in part it checks
+if (current->command == Module::vSTART), and if so, then it calls
+	current->v_start_cb();
+which in the case of the skate module is Mdl::Skate::v_start_cb
+which does some initialization of the skate module and in the course of that, calls 
+	Script::RunScript("default_system_startup");
+	Script::RunScript("StartUp");	<<< but not on the CD version
+
+The "Startup" script differs per person during development, but will typically look like:
+	script startup
+	    autolaunch level=load_sch game=career
+	endscript
+
+which calls a bunch of commands to ultimately load the level geometry,
+parse the triggers in the "node array" 
+and drop in the skater
+and start skating.
+phew
+```
+```
+The following code is theoretical, as we actually never shut down the whole game
+On the PS2, we use the script command "LoadExecPS2", which calls "ScriptLoadExecPS2" in cfuncs.cpp
+which allows us to load another executable.
+This would either be a demo or another game or it would be returning to the bootstrap loader.
+```

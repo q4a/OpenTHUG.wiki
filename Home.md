@@ -1,3 +1,7 @@
+Current focuse:
+* no link errors with skater.obj
+* no link errors with skate.obj
+
 Current errors state:
 * [14 Error(s)](https://github.com/q4a/OpenTHUG/runs/635673714#step:5:2549) - fix sk/main.cpp build - sk focus
 * [177 Error(s)](https://github.com/q4a/OpenTHUG/runs/635386367#step:5:1408) - more cmake work. Add all platform folders - only link errors

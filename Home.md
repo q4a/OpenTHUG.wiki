@@ -1,8 +1,9 @@
 Current focus on:
-* no link errors with `skater.obj`
 * no link errors with `skate.obj`
+* [Done] no link errors with `skater.obj`
 
 Current errors state:
+* [584 Link Error(s)](https://github.com/q4a/OpenTHUG/runs/660777361#step:5:5519) - 5 link errors for `skate.obj`
 * [720 Link Error(s)](https://github.com/q4a/OpenTHUG/runs/660644175#step:5:5677) - 8 link errors for `skater.obj`
 * [1342 Link Error(s)](https://github.com/q4a/OpenTHUG/runs/635866793#step:5:5485) - 50 link errors for `skater.obj`
 * [14 Build Error(s)](https://github.com/q4a/OpenTHUG/runs/635673714#step:5:2549) - add sk/* to build. Fix sk/main.cpp build - `skater.obj` focus

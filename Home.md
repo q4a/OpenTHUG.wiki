@@ -4,6 +4,7 @@ Current focus on:
 * [Done] no link errors with `skater.obj`
 
 Current errors state:
+* [377 Link Error(s)](https://github.com/q4a/OpenTHUG/runs/662542593#step:5:5444) - 5 link errors for `main.obj`
 * [427 Link Error(s)](https://github.com/q4a/OpenTHUG/runs/661222673#step:5:5428) - 27 link errors for `main.obj`
 * [584 Link Error(s)](https://github.com/q4a/OpenTHUG/runs/660777361#step:5:5519) - 5 link errors for `skate.obj`
 * [720 Link Error(s)](https://github.com/q4a/OpenTHUG/runs/660644175#step:5:5677) - 8 link errors for `skater.obj`
